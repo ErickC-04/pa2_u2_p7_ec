@@ -14,6 +14,8 @@ import jakarta.persistence.TypedQuery;
 @ApplicationScoped
 public class PedidoRepositoryImpl implements PedidoRepository {
 
+
+
     // Entityt manager es la interfaz q me permite interactuar desde mi repository
     // con mi base de datos
     @Inject
@@ -57,8 +59,13 @@ public class PedidoRepositoryImpl implements PedidoRepository {
                 "SELECT p FROM Pedido p WHERE p.numero = :numeroVariable",
                 Pedido.class);
         query.setParameter("numeroVariable", numero);
-        return query.getResultStream().findFirst();
+        Pedido pedido = null;
+        if (!query.getResultList().isEmpty()) {
+            pedido = query.getResultList().get(0);
+        }
+         return Optional.ofNullable(pedido);
     }
+
 
     @Override
     public List<Pedido> readAllNative() {
@@ -77,5 +84,28 @@ public class PedidoRepositoryImpl implements PedidoRepository {
         Pedido pedido = (Pedido) myQuery.getSingleResult();
         return Optional.ofNullable(pedido);
     }
+
+    @Override
+    public Optional<Pedido> readByNumberNamed(String numero) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
+        miQuery.setParameter("numero", numero);
+         Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+         return Optional.ofNullable(pedido);
+    }
+
+        @Override
+    public Optional<Pedido> readByProductoNamed(String producto) {
+        TypedQuery<Pedido> miQuery = this.entityManager.createNamedQuery("Pedido.buscarPorProducto", Pedido.class);
+    miQuery.setParameter("producto", producto);
+         Pedido pedido = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pedido = miQuery.getResultList().get(0);
+        }
+         return Optional.ofNullable(pedido);
+    }
+
 
 }

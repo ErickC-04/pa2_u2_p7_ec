@@ -15,10 +15,15 @@ public interface PedidoRepository {
 
     public Optional<Pedido> readByNumber(String numero);
 
+    public Optional<Pedido> readByNumberNamed(String numero);
+
     public List<Pedido> readAll();
 
     public Optional<Pedido> readByNumberNative(String numero);
 
+   public Optional<Pedido> readByProductoNamed(String producto);
+
+   
     public List<Pedido> readAllNative();
 
     // read

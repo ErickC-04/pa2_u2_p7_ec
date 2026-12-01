@@ -8,21 +8,28 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
  
-@Entity // Esta clase es administrada por jakarta Persistence API (JPA) y se mapeará a
-        // una tabla en la base de datos.
+
+/* 
+@NamedQuery(name = "Pedido.buscarPorNumero", query = "SELECT p FROM Pedido p WHERE p.numero = :numero")
+@NamedQuery(name = "Pedido.buscarPorProducto", query = "SELECT p FROM Pedido p WHERE p.producto = :producto")
+*/
+@NamedQueries({
+    @NamedQuery(name = "Pedido.buscarPorNumero", query = "SELECT p FROM Pedido p WHERE p.numero = :numero"),
+    @NamedQuery(name = "Pedido.buscarPorProducto", query = "SELECT p FROM Pedido p WHERE p.producto = :producto")
+})
+@Entity // Esta clase es administrada por jakarta Persistence API (JPA) y se mapeará a // una tabla en la base de datos.
 @Table(name = "pedidos") // nombre de la tabla en la base de datos
 public class Pedido {
- 
+
+
     @Id
     @SequenceGenerator(name = "pedido_seq", sequenceName = "pedido_seq_db", allocationSize = 1) // le doy un nombre que
-                                                                                                // le doy al objeto,
-                                                                                                // mapeo al nombre de la
-                                                                                                // secuencia, le deigo
-                                                                                                // en cuanto va a
-                                                                                                // incrementar
+                                                                                      // incrementar
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "pedido_seq")
     @Column(name = "pedd_id") // nombre de la columna en la base de datos
     private Integer id;
