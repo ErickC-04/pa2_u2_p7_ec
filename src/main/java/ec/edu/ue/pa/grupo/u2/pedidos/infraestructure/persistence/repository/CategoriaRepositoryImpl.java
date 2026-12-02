@@ -1,0 +1,57 @@
+package ec.edu.ue.pa.grupo.u2.pedidos.infraestructure.persistence.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import ec.edu.ue.pa.grupo.u2.pedidos.domain.model.Categoria;
+import ec.edu.ue.pa.grupo.u2.pedidos.domain.repository.CategoriaRepository;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+
+@ApplicationScoped
+public class CategoriaRepositoryImpl implements CategoriaRepository {
+
+    @Inject
+    private EntityManager entityManager;
+
+    @Override
+    public void create(Categoria categoria) {
+        this.entityManager.persist(categoria);
+    }
+
+    @Override
+    public Optional<Categoria> read(Integer id) {
+        Categoria categoria = this.entityManager.find(Categoria.class, id);
+        return Optional.ofNullable(categoria);
+    }
+
+    @Override
+    public void update(Categoria categoria) {
+        this.entityManager.merge(categoria);
+    }
+
+    @Override
+    public void delete(Integer id) {
+        Optional<Categoria> categoria = this.read(id);
+        categoria.ifPresent(this.entityManager::remove);
+    }
+
+    @Override
+    public List<Categoria> readAll() {
+
+        return null;
+    }
+
+    @Override
+    public Optional<Categoria> readByName(String nombre) {
+        TypedQuery<Categoria> query = this.entityManager.createQuery(
+                "SELECT c FROM Categoria c WHERE c.nombre = :nombreVariable",
+                Categoria.class);
+
+        query.setParameter("nombreVariable", nombre);
+        return query.getResultStream().findFirst();
+    }
+
+}
