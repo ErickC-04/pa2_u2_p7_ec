@@ -17,8 +17,6 @@ public interface PedidoRepository {
 
     public Optional<Pedido> readByNumberNamed(String numero);
 
-    public List<Pedido> readAll();
-
     public Optional<Pedido> readByNumberNative(String numero);
 
    public Optional<Pedido> readByProductoNamed(String producto);
@@ -26,6 +24,13 @@ public interface PedidoRepository {
     public Optional<Pedido> readByNumberNamedNative(String numero);
 
    public Optional<Pedido> readByProductoNamedNative(String producto);
+
+   public Optional<Pedido> readByNumberCriteria(String numero);
+
+       public List<Pedido> readAll();
+
+
+      public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo);
 
     public List<Pedido> readAllNative();
 

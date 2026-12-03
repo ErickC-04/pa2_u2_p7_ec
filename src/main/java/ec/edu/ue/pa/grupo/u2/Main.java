@@ -2,6 +2,7 @@
 package ec.edu.ue.pa.grupo.u2;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import ec.edu.ue.pa.grupo.u2.pedidos.application.PedidoService;
@@ -24,9 +25,8 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        // ========== CREATE ==========
-        System.out.println("\n========== CREATE ==========");
-
+        
+       
         Pedido pedido = new Pedido();
 
         pedido.setNumero("PED-001");
@@ -80,6 +80,67 @@ public class Main implements QuarkusApplication {
         } else {
             System.out.println("Pedido no encontrado por producto (Named Native)");
         }
-        return 0;
+
+        // metodo  usando Criteria sensillo
+        Optional<Pedido> pedidoByNumberCriteria =
+                pedidoService.buscarPorNumeroCriteria("PED-001");
+        if(pedidoByNumberCriteria.isPresent()) {
+            System.out.println("Pedido encontrado por número (Criteria): "
+                    + pedidoByNumberCriteria.get());
+        } else {
+            System.out.println("Pedido no encontrado por número (Criteria)");
+        }
+
+       // ========== SQL 1: TODOS LOS FILTROS ==========
+
+System.out.println("\n========== SQL 1 ==========");
+
+List<Pedido> pedidos1 = pedidoService.buscarTodoFiltros(
+        "PED-001", "Producto 1", 400.00);
+
+for (Pedido p : pedidos1) {
+    System.out.println(p);
+}
+
+
+// ========== SQL 2: SOLO NUMERO ==========
+
+System.out.println("\n========== SQL 2 ==========");
+
+List<Pedido> pedidos2 = pedidoService.buscarTodoFiltros(
+        "PED-001", null, null);
+
+for (Pedido p : pedidos2) {
+    System.out.println(p);
+}
+
+
+// ========== SQL 3: SOLO PRODUCTO ==========
+
+System.out.println("\n========== SQL 3 ==========");
+
+List<Pedido> pedidos3 = pedidoService.buscarTodoFiltros(
+        null, "Producto 1", null);
+
+for (Pedido p : pedidos3) {
+    System.out.println(p);
+}
+
+
+// ========== SQL 4: SOLO PRECIO ==========
+
+System.out.println("\n========== SQL 4 ==========");
+
+List<Pedido> pedidos4 = pedidoService.buscarTodoFiltros(
+        null, null, 400.00);
+
+for (Pedido p : pedidos4) {
+    System.out.println(p);
+}
+
+return 0;
+
+
+        
     }
 }
