@@ -1,27 +1,75 @@
 package ec.edu.ue.pa.grupo.u2.pedidos.application;
 
+import java.util.List;
+import java.util.Optional;
+
 import ec.edu.ue.pa.grupo.u2.pedidos.domain.model.Pedido;
 import ec.edu.ue.pa.grupo.u2.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 
-@ApplicationScoped 
-@Transactional 
+@ApplicationScoped
+@Transactional
+
 public class PedidoService {
-    @Inject 
-    private PedidoRepository pedidoRepository ;
+
+    @Inject
+    private PedidoRepository pedidoRepository;
 
     public void guardar(Pedido pedido) {
         this.pedidoRepository.create(pedido);
     }
-    public Pedido buscarPorId(Integer id) {
+
+    public Optional<Pedido> buscarPorId(Integer id) {
         return this.pedidoRepository.read(id);
     }
+
     public void actualizar(Pedido pedido) {
         this.pedidoRepository.update(pedido);
     }
-    public void eliminar (Integer id) {
+
+    public void eliminar(Integer id) {
         this.pedidoRepository.delete(id);
+    }
+
+    public Optional<Pedido> buscarPorNumero(String numero) {
+        return this.pedidoRepository.readByNumber(numero);
+    }
+
+    public List<Pedido> buscarTodo() {
+        return this.pedidoRepository.readAll();
+    }
+
+    public List<Pedido> buscarTodoNative() {
+        return this.pedidoRepository.readAllNative();
+    }
+
+    public Optional<Pedido> buscarPorNumeroNative(String numero) {
+        return this.pedidoRepository.readByNumberNative(numero);
+    }
+
+    public Optional<Pedido> buscarPorNumeroNamed(String numero) {
+        return this.pedidoRepository.readByNumberNamed(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamed(String producto) {
+        return this.pedidoRepository.readByProductoNamed(producto);
+    }
+
+    public Optional<Pedido> buscarPorNumeroNamedNative(String numero) {
+        return this.pedidoRepository.readByNumberNamedNative(numero);
+    }
+
+    public Optional<Pedido> buscarPorProductoNamedNative(String producto) {
+        return this.pedidoRepository.readByProductoNamedNative(producto);
+    }
+
+    public Optional<Pedido> buscarPorNumeroCriteria(String numero) {
+        return this.pedidoRepository.readByNumberCriteria(numero);
+    }
+
+    public List<Pedido> buscarTodoFiltros(String numero, String producto, Double precioMinimo) {
+        return this.pedidoRepository.readAllFiltros(numero, producto, precioMinimo);
     }
 }
