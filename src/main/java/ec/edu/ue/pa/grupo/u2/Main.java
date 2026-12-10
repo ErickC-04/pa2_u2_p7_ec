@@ -4,8 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-import ec.edu.ue.pa.grupo.u2.pedidos.application.PedidoService;
-import ec.edu.ue.pa.grupo.u2.pedidos.domain.model.Pedido;
+import ec.edu.ue.pa.grupo.u2.pedidos.application.AsignaturaService;
+import ec.edu.ue.pa.grupo.u2.pedidos.domain.model.Asignatura;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -15,7 +15,7 @@ import jakarta.inject.Inject;
 public class Main implements QuarkusApplication {
 
     @Inject
-    private PedidoService pedidoService;
+    private AsignaturaService asignaturaService;
 
     public static void main(String[] args) {
         Quarkus.run(Main.class, args);
@@ -24,29 +24,74 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        System.out.println("Hello Quarkus!");
+        Asignatura asignatura1 = new Asignatura();
+        asignatura1.setCodigo("ASIG-001");
+        asignatura1.setNombre("Programacion Avanzada");
+        asignatura1.setNivel(4);
+        asignatura1.setCreditos(4);
+        asignatura1.setFecha(LocalDate.now());
 
-        Pedido pedido = new Pedido();
-        pedido.setNumero("PED-020");
-        pedido.setProducto("Laptop");
-        pedido.setPrecio(850.0);
-        pedido.setFecha(LocalDate.now());
+        this.asignaturaService.guardar(asignatura1);
 
-        this.pedidoService.guardar(pedido);
+        Asignatura asignatura2 = new Asignatura();
+        asignatura2.setCodigo("ASIG-002");
+        asignatura2.setNombre("Programacion Basica");
+        asignatura2.setNivel(2);
+        asignatura2.setCreditos(3);
+        asignatura2.setFecha(LocalDate.now());
 
-        Optional<Pedido> pedido2 = this.pedidoService.buscarPorNumeroCriteria("PED-020");
+        this.asignaturaService.guardar(asignatura2);
 
-        if (pedido2.isPresent()) {
-            System.out.println("Pedido encontrado Criteria: " + pedido2.get());
+        Asignatura asignatura3 = new Asignatura();
+        asignatura3.setCodigo("ASIG-003");
+        asignatura3.setNombre("Base de Datos");
+        asignatura3.setNivel(4);
+        asignatura3.setCreditos(4);
+        asignatura3.setFecha(LocalDate.now());
+
+        this.asignaturaService.guardar(asignatura3);
+
+        Optional<Asignatura> encontrada =
+                this.asignaturaService.buscarPorId(asignatura1.getId());
+
+        if (encontrada.isPresent()) {
+            System.out.println("Asignatura encontrada: " + encontrada.get());
+
+            encontrada.get().setCreditos(5);
+
+            this.asignaturaService.actualizar(encontrada.get());
+
+            System.out.println("Asignatura actualizada: " + encontrada.get());
         }
 
-        System.out.println("Pedidos con filtros:");
+        System.out.println("CONSULTA 1: ASIGNATURAS POR NIVEL");
 
-        List<Pedido> pedidos = this.pedidoService.buscarTodoFiltros(null, "Laptop", 500.0);
+        List<Asignatura> nivel =
+                this.asignaturaService.buscarPorNivel(4);
 
-        for (Pedido p : pedidos) {
-            System.out.println(p);
+        for (Asignatura a : nivel) {
+            System.out.println(a);
         }
+
+        System.out.println("CONSULTA 2: ASIGNATURAS POR NOMBRE");
+
+        List<Asignatura> nombre =
+                this.asignaturaService.buscarPorNombre("Programacion");
+
+        for (Asignatura a : nombre) {
+            System.out.println(a);
+        }
+
+        System.out.println("CONSULTA 3: TOTAL DE ASIGNATURAS");
+
+        List<Asignatura> todas =
+                this.asignaturaService.buscarTodo();
+
+        System.out.println("Total de asignaturas: " + todas.size());
+
+        this.asignaturaService.eliminar(asignatura3.getId());
+
+        System.out.println("Asignatura eliminada correctamente");
 
         return 0;
     }

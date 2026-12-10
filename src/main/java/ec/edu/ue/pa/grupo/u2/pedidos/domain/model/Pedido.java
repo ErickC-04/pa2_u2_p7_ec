@@ -54,6 +54,7 @@ public class Pedido {
     @Column(name = "pedd_numero")
     private String numero;
 
+    
     public Pedido() {
 
     }
